@@ -1,0 +1,23 @@
+# 编译输出目录
+Debug/
+Release/
+build/
+
+# 编译中间文件
+*.o
+*.d
+*.su
+*.elf
+*.bin
+*.hex
+*.map
+*.list
+*.a
+*.crf
+*.dep
+
+# IDE / 系统文件
+.metadata/
+*.launch
+Thumbs.db
+.DS_Store
