@@ -1,7 +1,9 @@
 #include "App_freeRTOS.h"
 //task1 参数是任意类型的指针
 void task1(void *args);
+void task2(void *args);
 TaskHandle_t task1_handle;
+TaskHandle_t task2_handle;
 // 启动 FreeRTOS 调度器
 void App_freeRTOS_start(void)
 {
@@ -13,6 +15,9 @@ void App_freeRTOS_start(void)
     //1.5句柄
     xTaskCreate(task1,"task1",128,NULL,1,&task1_handle);
     
+    //高优先级任务
+    xTaskCreate(task2,"task2",128,NULL,2,&task2_handle);
+
     //2.启动freeRTOS调度器
     vTaskStartScheduler();
 }
@@ -27,4 +32,14 @@ void task1(void *args)
         debug_printf("task1 running\r\n");
     }
 
+}
+//task2被调度之后执行的代码逻辑
+void task2(void *args)
+{
+    //freeRTOS中的task代码不能执行结束
+    while(1)
+    {
+        vTaskDelay(1000); //hal_delay 是空转cpu，会占用cpu资源
+        debug_printf("task2 running\r\n");
+    }
 }
