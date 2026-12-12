@@ -22,6 +22,10 @@
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 #include "com_debug.h"
+#include "usart.h"
+#include "FreeRTOS.h"
+#include "task.h"
+#include "App_freeRTOS.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -49,12 +53,36 @@
 void SystemClock_Config(void);
 static void MX_GPIO_Init(void);
 /* USER CODE BEGIN PFP */
-
+void vApplicationStackOverflowHook(TaskHandle_t xTask, char *pcTaskName);
+void vApplicationMallocFailedHook(void);
 /* USER CODE END PFP */
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
+/**
+  * @brief 任务栈溢出钩子（configCHECK_FOR_STACK_OVERFLOW = 2 时必须实现）
+  */
+void vApplicationStackOverflowHook(TaskHandle_t xTask, char *pcTaskName)
+{
+  (void)xTask;
+  (void)pcTaskName;
 
+  taskDISABLE_INTERRUPTS();
+  for (;;)
+  {
+  }
+}
+
+/**
+  * @brief 动态内存分配失败钩子（configUSE_MALLOC_FAILED_HOOK = 1 时必须实现）
+  */
+void vApplicationMallocFailedHook(void)
+{
+  taskDISABLE_INTERRUPTS();
+  for (;;)
+  {
+  }
+}
 /* USER CODE END 0 */
 
 /**
@@ -87,7 +115,14 @@ int main(void)
   /* Initialize all configured peripherals */
   MX_GPIO_Init();
   /* USER CODE BEGIN 2 */
+  MX_USART1_UART_Init();
   printf("Hello World!\n");
+
+  /* 创建任务并启动调度器，正常情况下不会返回 */
+  App_freeRTOS_start();
+
+  /* 只有堆内存不足导致调度器启动失败时才会执行到这里 */
+  debug_printf("scheduler start failed");
   /* USER CODE END 2 */
 
   /* Infinite loop */

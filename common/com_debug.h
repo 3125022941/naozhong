@@ -17,7 +17,7 @@
 #define DEBUG_ENABLE 1
 #ifdef DEBUG_ENABLE
 //统一使用通用的宏去做日志输出
-#define debug_printf(format,...) printf("[%s:%d]" format"\r\n" ,__FILE__ ,LINE__ ,##__VA_ARGS__)
+#define debug_printf(format,...) printf("[%s:%d]" format"\r\n" ,__FILE__ ,__LINE__ ,##__VA_ARGS__)
 //如果关闭日志打印开关
 #else
 #define debug_printf(...)
