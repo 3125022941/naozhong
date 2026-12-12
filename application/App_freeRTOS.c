@@ -1,4 +1,5 @@
 #include "App_freeRTOS.h"
+#include "inf_key.h"
 //task1 参数是任意类型的指针
 void task1(void *args);
 void task2(void *args);
@@ -28,8 +29,14 @@ void task1(void *args)
     //freeRTOS中的task代码不能执行结束
     while(1)
     {
-        vTaskDelay(1000); //hal_delay 是空转cpu，会占用cpu资源
         debug_printf("task1 running\r\n");
+        vTaskDelay(1000); //hal_delay 是空转cpu，会占用cpu资源
+        //测试按键短按逻辑
+        Key_type_value key_value=Inf_get_key_value();
+        if(key_value!=KEY_NONE)
+        {
+            debug_printf("key_value:%d",key_value);
+        }
     }
 
 }
@@ -39,7 +46,7 @@ void task2(void *args)
     //freeRTOS中的task代码不能执行结束
     while(1)
     {
-        vTaskDelay(1000); //hal_delay 是空转cpu，会占用cpu资源
-        debug_printf("task2 running\r\n");
+        //高优先级需要释放资源
+        vTaskDelay(1000);//表示代码每次执行到这一行会释放给低优先级任务
     }
 }
