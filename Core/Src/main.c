@@ -192,6 +192,29 @@ static void MX_GPIO_Init(void)
   __HAL_RCC_GPIOA_CLK_ENABLE();
   __HAL_RCC_GPIOB_CLK_ENABLE();
 
+  /*Configure GPIO pin Output Level */
+  HAL_GPIO_WritePin(GPIOA, DS_CLK_Pin|DS_RST_Pin, GPIO_PIN_RESET);
+
+  /*Configure GPIO pin Output Level */
+  HAL_GPIO_WritePin(DS_IO_GPIO_Port, DS_IO_Pin, GPIO_PIN_SET);
+
+  /*Configure GPIO pin Output Level */
+  HAL_GPIO_WritePin(MIC_VCC_GPIO_Port, MIC_VCC_Pin, GPIO_PIN_SET);
+
+  /*Configure GPIO pins : DS_CLK_Pin DS_RST_Pin */
+  GPIO_InitStruct.Pin = DS_CLK_Pin|DS_RST_Pin;
+  GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
+  GPIO_InitStruct.Pull = GPIO_NOPULL;
+  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_HIGH;
+  HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
+
+  /*Configure GPIO pin : DS_IO_Pin */
+  GPIO_InitStruct.Pin = DS_IO_Pin;
+  GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_OD;
+  GPIO_InitStruct.Pull = GPIO_NOPULL;
+  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_HIGH;
+  HAL_GPIO_Init(DS_IO_GPIO_Port, &GPIO_InitStruct);
+
   /*Configure GPIO pin : ALARM_SET_Pin */
   GPIO_InitStruct.Pin = ALARM_SET_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
@@ -210,6 +233,19 @@ static void MX_GPIO_Init(void)
                           |LIGHT_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
   GPIO_InitStruct.Pull = GPIO_PULLUP;
+  HAL_GPIO_Init(GPIOB, &GPIO_InitStruct);
+
+  /*Configure GPIO pin : MIC_VCC_Pin */
+  GPIO_InitStruct.Pin = MIC_VCC_Pin;
+  GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
+  GPIO_InitStruct.Pull = GPIO_NOPULL;
+  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+  HAL_GPIO_Init(MIC_VCC_GPIO_Port, &GPIO_InitStruct);
+
+  /*Configure GPIO pins : MIC_IN_Pin TOUCH_Pin */
+  GPIO_InitStruct.Pin = MIC_IN_Pin|TOUCH_Pin;
+  GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
+  GPIO_InitStruct.Pull = GPIO_NOPULL;
   HAL_GPIO_Init(GPIOB, &GPIO_InitStruct);
 
   /*Configure GPIO pin : PA9 */
