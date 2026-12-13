@@ -1,6 +1,6 @@
 #include "Inf_DS1302Z.h"
 
-void Inf_DS1302Z_Delay_us(uint32_t us)
+void Inf_Delay_us(uint32_t us)
 {
     uint32_t count=us*7;
     //1us
@@ -29,7 +29,7 @@ uint8_t Inf_DS1302Z_Read_Byte(uint8_t reg_addr)
     
     //2.拉高RST引脚，准备发送指令
     DS_RST_H;
-    Inf_DS1302Z_Delay_us(5);
+    Inf_Delay_us(5);
     
     //3.循环8次 低位优先 发送指令
     for(int i = 0; i < 8; i++)
@@ -43,7 +43,7 @@ uint8_t Inf_DS1302Z_Read_Byte(uint8_t reg_addr)
             DS_IO_L;
         }
         DS_CLK_H;
-        Inf_DS1302Z_Delay_us(1);
+        Inf_Delay_us(1);
         //4.重置时钟引脚 => 准备发送第二次的数据
         DS_CLK_L;
     }
@@ -85,7 +85,7 @@ void Inf_DS1302Z_Write_Byte(uint8_t reg_addr, uint8_t value)
     
     //2.拉高RST引脚，准备发送指令
     DS_RST_H;
-    Inf_DS1302Z_Delay_us(5);
+    Inf_Delay_us(5);
     
     //3.循环8次 低位优先 发送指令
     for(int i = 0; i < 8; i++)
@@ -99,7 +99,7 @@ void Inf_DS1302Z_Write_Byte(uint8_t reg_addr, uint8_t value)
             DS_IO_L;
         }
         DS_CLK_H;
-        Inf_DS1302Z_Delay_us(1);
+        Inf_Delay_us(1);
         DS_CLK_L;
     }
     //4.准备写数据
@@ -114,7 +114,7 @@ void Inf_DS1302Z_Write_Byte(uint8_t reg_addr, uint8_t value)
             DS_IO_L;
         }
         DS_CLK_H;
-        Inf_DS1302Z_Delay_us(1);
+        Inf_Delay_us(1);
         DS_CLK_L;
     }
     //5.结束写入 释放RST引脚

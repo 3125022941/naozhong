@@ -46,7 +46,7 @@ uint8_t Inf_DS1302Z_Read_Byte(uint8_t reg_addr);
 void Inf_DS1302Z_Write_Byte(uint8_t reg_addr, uint8_t value);
 
 // 延时微秒
-void Inf_DS1302Z_Delay_us(uint32_t us);
+void Inf_Delay_us(uint32_t us);
 
 
 
