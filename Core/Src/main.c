@@ -196,13 +196,13 @@ static void MX_GPIO_Init(void)
   HAL_GPIO_WritePin(GPIOA, DS_CLK_Pin|DS_RST_Pin, GPIO_PIN_RESET);
 
   /*Configure GPIO pin Output Level */
-  HAL_GPIO_WritePin(DS_IO_GPIO_Port, DS_IO_Pin, GPIO_PIN_SET);
+  HAL_GPIO_WritePin(GPIOA, DS_IO_Pin|NVD_CLK_Pin|NVD_SDA_Pin, GPIO_PIN_SET);
 
   /*Configure GPIO pin Output Level */
   HAL_GPIO_WritePin(GPIOB, MIC_VCC_Pin|DHT11_DATA_Pin, GPIO_PIN_SET);
 
-  /*Configure GPIO pins : DS_CLK_Pin DS_RST_Pin */
-  GPIO_InitStruct.Pin = DS_CLK_Pin|DS_RST_Pin;
+  /*Configure GPIO pins : DS_CLK_Pin DS_RST_Pin NVD_CLK_Pin NVD_SDA_Pin */
+  GPIO_InitStruct.Pin = DS_CLK_Pin|DS_RST_Pin|NVD_CLK_Pin|NVD_SDA_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_HIGH;
@@ -215,8 +215,8 @@ static void MX_GPIO_Init(void)
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_HIGH;
   HAL_GPIO_Init(DS_IO_GPIO_Port, &GPIO_InitStruct);
 
-  /*Configure GPIO pins : ALARM_SET_Pin ALARM_EN_Pin ALARM_5_Pin */
-  GPIO_InitStruct.Pin = ALARM_SET_Pin|ALARM_EN_Pin|ALARM_5_Pin;
+  /*Configure GPIO pins : NVD_BUSY_Pin ALARM_SET_Pin ALARM_EN_Pin ALARM_5_Pin */
+  GPIO_InitStruct.Pin = NVD_BUSY_Pin|ALARM_SET_Pin|ALARM_EN_Pin|ALARM_5_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
   GPIO_InitStruct.Pull = GPIO_PULLUP;
   HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
